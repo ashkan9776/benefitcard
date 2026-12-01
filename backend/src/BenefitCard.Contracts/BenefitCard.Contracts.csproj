@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  <!-- Public API request/response models. References Domain only for shared enums. -->
+  <ItemGroup>
+    <ProjectReference Include="..\BenefitCard.Domain\BenefitCard.Domain.csproj" />
+  </ItemGroup>
+</Project>

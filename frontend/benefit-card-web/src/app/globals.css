@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design tokens — see docs/UI_DESIGN_SYSTEM.md.
+ * Brand: primary #2563EB · deep #1E3A8A · teal #0D9488 · violet #7C3AED
+ * Surfaces: bg #F5F8FC · surface #FFFFFF · text #0F172A · muted #64748B · border #E2E8F0
+ */
+:root {
+  --brand-primary: #2563eb;
+  --brand-deep: #1e3a8a;
+  --brand-teal: #0d9488;
+  --brand-violet: #7c3aed;
+
+  --background: #f5f8fc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f7;
+  --secondary-foreground: #1e293b;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #eff6ff;
+  --accent-foreground: #1e3a8a;
+  --destructive: #dc2626;
+  --border: #e2e8f0;
+  --input: #dbe3ee;
+  --ring: #2563eb;
+  --radius: 0.75rem;
+
+  --chart-1: #2563eb;
+  --chart-2: #0d9488;
+  --chart-3: #7c3aed;
+  --chart-4: #f59e0b;
+  --chart-5: #94a3b8;
+
+  /* semantic tones (badges, alerts) */
+  --tone-success: #047857;
+  --tone-success-bg: #ecfdf5;
+  --tone-warning: #b45309;
+  --tone-warning-bg: #fffbeb;
+  --tone-danger: #b91c1c;
+  --tone-danger-bg: #fef2f2;
+  --tone-info: #1d4ed8;
+  --tone-info-bg: #eff6ff;
+  --tone-neutral: #475569;
+  --tone-neutral-bg: #f1f5f9;
+  --tone-violet: #6d28d9;
+  --tone-violet-bg: #f5f3ff;
+
+  /* area accent — overridden per panel via [data-area] */
+  --area: var(--brand-deep);
+  --area-soft: #eef2ff;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: var(--area);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--area-soft);
+  --sidebar-accent-foreground: var(--area);
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #2563eb;
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.03);
+  --shadow-raised: 0 8px 24px -12px rgb(15 23 42 / 0.18);
+}
+
+[data-area="admin"] { --area: #1e3a8a; --area-soft: #eef2ff; }
+[data-area="company"] { --area: #0f766e; --area-soft: #ecfdf8; }
+[data-area="personal"] { --area: #6d28d9; --area-soft: #f5f3ff; }
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Vazirmatn Variable", "Vazirmatn", Tahoma, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-area: var(--area);
+  --color-area-soft: var(--area-soft);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-violet: var(--brand-violet);
+  --color-success: var(--tone-success);
+  --color-success-bg: var(--tone-success-bg);
+  --color-warning: var(--tone-warning);
+  --color-warning-bg: var(--tone-warning-bg);
+  --color-danger: var(--tone-danger);
+  --color-danger-bg: var(--tone-danger-bg);
+  --color-info: var(--tone-info);
+  --color-info-bg: var(--tone-info-bg);
+  --shadow-card: var(--shadow-card);
+  --shadow-raised: var(--shadow-raised);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    font-feature-settings: "ss01";
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  /* Latin islands (serials, mobiles, ids): keep digits tabular and LTR */
+  .ltr-num {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  .no-print { display: none !important; }
+  body { background: #fff !important; }
+  .print-area { box-shadow: none !important; border: none !important; }
+  .print-only { display: block !important; }
+  table { font-size: 10px; }
+}
+.print-only { display: none; }

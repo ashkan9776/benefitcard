@@ -1,0 +1,26 @@
+# secrets
+.env
+.env.*
+!.env.example
+deploy/certs/
+deploy/backups/
+
+# .NET
+backend/**/bin/
+backend/**/obj/
+backend/**/TestResults/
+*.user
+.vs/
+
+# Node / Next
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

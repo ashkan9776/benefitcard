@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BenefitCard.Api/BenefitCard.Api.csproj" />
+    <Project Path="src/BenefitCard.Application/BenefitCard.Application.csproj" />
+    <Project Path="src/BenefitCard.Contracts/BenefitCard.Contracts.csproj" />
+    <Project Path="src/BenefitCard.Domain/BenefitCard.Domain.csproj" />
+    <Project Path="src/BenefitCard.Infrastructure/BenefitCard.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BenefitCard.IntegrationTests/BenefitCard.IntegrationTests.csproj" />
+    <Project Path="tests/BenefitCard.SecurityTests/BenefitCard.SecurityTests.csproj" />
+    <Project Path="tests/BenefitCard.UnitTests/BenefitCard.UnitTests.csproj" />
+  </Folder>
+</Solution>
